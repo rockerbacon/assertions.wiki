@@ -14,6 +14,6 @@ An __assertive-ideal technology__ is one which follows an assertive-ideal in its
 
 A __non-assertive-ideal techonology__ is one which attempts to be assertive-ideal but relaxes on __some__ goals due to irremovable constraints (such as technological limitations, deadlines, etc). 
 
-A __non-assertive technology__ is one which badly fails to follow an assertive-ideal, either because development decisions or development environment create too many irremovable constraints or because the software does not aim to be assertive-ideal.
+A __non-assertive technology__ is one which badly fails to follow an assertive-ideal, either because development decisions/environment create too many irremovable constraints or because the software does not aim to be assertive-ideal.
 
 
