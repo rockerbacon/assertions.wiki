@@ -1,116 +1,152 @@
-## Motivation
+## Why Automate Tests?
 
-Automated tests assert the software behaviour across multiple platforms, protects the code base against behaviour disrupting modifications and provide some (but not all) documentation for the software. All software should employ automated testing, no matter the size, purpose or environment.
+Automated tests assert software behaviour across multiple platforms, protect the code base against behaviour disrupting modifications and provide some (but not all) documentation for the software.
 
-## The Assertive-Ideal
+Automated tests are the base for healthy software growth, it is because of them that developers can safely modify and increment software without the fear that things will break. Without automated tests, it becomes extremely difficult to assert stability and untestable software will get very messy very fast due to the fact that human validation is very time consuming and error-prone.
 
-Assertions provides an [assertive-ideal](Motivation) for writing automated tests through a set of rules that enforce good test writing practices. Note that not all technologies have the needed features for enforcing all the rules, but all technologies should be able to employ great [non-assertive-ideal](Motivation) tests, at the very least the rules can be employed as non-enforced practices.
+## Overview
 
-### Scope Confined Tests
-
-Tests cannot access or alter the flow of code outside of their scope. This asserts that:
-
-* One test is unable to affect another's result
-* Order dependency between operations is always explicitly defined
-* Test validation can be made faster through parallelization
-
-### Self Contained Test Builds
-
-Tests cannot require external tools and the source code cannot have dependencies related to the test code. "External tools" excludes language build software and includes test specific transpilers. This asserts that:
-
-* The development, build, integration and production environments are independent
-
-### Machine-Readable Logs
-
-Tests should not only provide human readable content, but also machine readable content. This asserts that:
-
-* External tools can analyze test execution
-
-### Test Specific Syntax
-
-A declarative syntax must be used for writing tests, and the tool providing said syntax should have comprehensible pre-runtime error handling of syntactic errors. This asserts that:
-
-* The declarative nature of writing behaviour definition is not disturbed by a language's imperative syntax
-* Errors unrelated to the software behaviour can be quickly identified by developers
-
-## Writing Tests
+This is an example of how tests are written with the Assertions framework:
 
 ```C++
 #include <test/assert.h>
 
-#define FIXTURE 10
+using namespace std;
+
+class Developer {
+	public:
+		string greet (string part_of_the_day) {
+			return "good " + part_of_the_day;
+		}
+
+		string make_software (string software) {
+			if (software == "first program") {
+				return "printf(\"Hello World!\\n\");";
+			} else {
+				return "broken software";
+			}
+		}
+};
 
 begin_tests {
-	test_suite("assert mathematical constants") {
-		test_case("best practice, literal fixture") {
-			double pi = 3.1415;
-			assert(pi, ==, 3.1415);
+	test_suite("developers are polite") {
+		test_case("they greet you in the morning") {
+			Developer dev;
+			auto greeting = dev.greet("morning");
+			assert(greeting, ==, "good morning");
 		};
 
-		test_case("good practice, constant fixture. failure message won't look as nice, though") {
-			double e = 2.7182;
-			const double expected_value = 2.7182;
-			assert(e, ==, expected_value);
+		test_case("they greet you in the evening") {
+			Developer dev;
+			auto greeting = dev.greet("evening");
+			assert(greeting, ==, "good evening");
 		};
-
-		test_case("failure message for when using a literal fixture") {
-			double pi = 3.1415;
-			assert(pi, !=, 3.1415);
-		};
-
-		test_case("failure message for when using a constant fixture") {
-			double e = 2.7182;
-			const double expected_value = 2.7182;
-			assert(e, !=, expected_value);
-		};
-
-		test_case("bad practice, mutable fixture") {
-			double laplace_limit = 0.6627;
-			double mutable_fixture = 0.6627;
-			mutable_fixture -= 0.02;
-			assert(laplace_limit, ==, mutable_fixture);
-		};
-
-		test_case("won't even build when trying to assert without a logic operator, so I commented it out") {
-			//double golden_ration = 1.618;
-			//assert(golden_ration, -, 1.618);
-		};
-
 	}
 
-	test_suite("test cases are independent") {
-		//int mutable_value = 0;
-
-		const int unchangeable_value = 0;
-
-		test_case("won't even build, so I commented stuff out") {
-			//assert(mutable_value, ==, 0);
+	test_suite("developers know how to make software") {
+		test_case("all of them begin with their first \"Hello World\"") {
+			Developer rockerbacon;
+			auto rockerbacons_first_program = rockerbacon.make_software("first program");
+			assert(rockerbacons_first_program, ==, "printf(\"Hello World!\\n\");");
 		};
 
-		test_case("const preserves test case independence, but where was unchangeable_value defined?") {
-			assert(unchangeable_value, ==, 10);
-		};
-
-		test_case("won't terminate the proccess") {
-			int* invalid_pointer = nullptr;
-			*invalid_pointer = 0xDEAD;
-			assert(*invalid_pointer, ==, 0xDEAD);
-		};
-
-		test_case("waits for the segmentation fault and still succeeds after that") {
-			using namespace std::chrono;
-			std::this_thread::sleep_for(3s);
-			assert(2, ==, 2);
-		};
-
-		test_case("what do these labels mean? where was FIXTURE defined?") {
-			int generic_value = 2;
-			assert(generic_value, ==, FIXTURE);
+		test_case("developers make broken software sometimes") {
+			Developer rockerbacon;
+			auto rest_api = rockerbacon.make_software("REST API in Node.js");
+			assert(rest_api, ==, "broken software");
 		};
 	}
 } end_tests;
 ```
 
+## The Ideal
+
+Because of the high importance of automated testing and the fact that there's no way to deterministically validate the tester software (infinite recursion: what tests the tester?), Assertions defends that a testing framework should __enforce__ good testing practices, not allowing developers to make use of known bad practices. A good testing framework should have the following features:
+
+### Scope Confinement
+
+Tests cannot access or alter the flow of code outside of their scope. This asserts that:
+
+* One test is unable to affect another test's result
+* Order dependency between operations is always explicitly defined
+* Test validation can be made faster through parallelization - while this is more of a nice bonus it could be an actual requirement for extremely large projects
+
+#### The Assertive Way
+
+There are two main things Assertions does to confine tests to their scope:
+
+* Not allowing the OS to terminate the entire program, terminating broken tests individually instead:
+
+```C++
+#include <test/assert.h>
+
+using namespace std;
+using namespace chrono;
+
+begin_tests {
+	test_suite("test suites are resilient") {
+		test_case("tests are terminated in an independant manner") {
+			int* invalid_pointer = nullptr;
+			*invalid_pointer = 0xDEAD;
+		};
+
+		test_case("tests can still pass after an unrelated emergency termination") {
+			this_thread::sleep_for(2s);
+			assert(true, ==, true);
+		};
+	}
+} end_tests;
+```
+
+* Using C++ lambdas, which can be defined in a way that allows test cases to see constant data outside their scope but not mutable data:
+
+```C++
+#include <test/assert.h>
+
+begin_tests {
+	test_suite("when constant variables are in the external scope") {
+		const int constant_variable = 0;
+
+		test_case("a test case can access them") {
+			assert(constant_variable, ==, 0);
+		};
+	}
+
+	test_suite("when mutable variables are in the external scope") {
+		int mutable_variable = 1;
+
+		test_case("a test case which access them will break the build") {
+			assert(mutable_variable, ==, 1);	// comment this line for the test to pass
+		};
+	}
+} end_tests;
+```
+
+### Easy to Extract Test Results
+
+Tests should be easy to build and use for both humans and machines. This asserts that:
+
+* Developers don't spend more time than they need to know if the software works or not 
+* It's easy to integrate external tools with the testing software
+
+#### The Assertive Way
+
+Assertions uses an extremely flexible, self-confined and extensible approach when it comes to building and executing tests:
+* test.sh script, which automatically builds and executes tests (documentation pending);
+* build.sh script, which builds tests (documentation pending);
+* Usage of CMake with its standard test features, making it compatible with any CMake tools out-of-the-box;
+* Self-contained test output: the test builds have no need for external tools in order to present test information. Test binaries will output human-readable content to STDOUT and machine-readable JSON logs to STDERR (documentation pending). Test binaries will also return the number of failed tests as their exit code;
+
+### Test Specific Syntax
+
+A testing framework should implement its own syntax and provide comprehensible pre-runtime error handling of syntactic errors. This asserts that:
+
+* Software behaviour can be defined in a way that's very easy to read
+* The developer is protected from writing tests wrong, having direct indications to errors related to the test code
+
+The Assertions framework defines its syntax through metaprogramming, doing most of what it can to make sure developers get descriptive compile-time errors regarding syntactic mistakes. The best way to see this in action is actually trying Assertions for yourself.
+
+## Everything from here on out is a rough draft
 ## Executing Tests
 
 ### With the provided script
