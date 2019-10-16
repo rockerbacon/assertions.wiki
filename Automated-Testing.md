@@ -146,6 +146,19 @@ A testing framework should implement its own syntax and provide comprehensible p
 
 The Assertions framework defines its syntax through metaprogramming, doing most of what it can to make sure developers get descriptive compile-time errors regarding syntactic mistakes. The best way to see this in action is actually trying Assertions for yourself.
 
+### Binary Test Results
+
+A test either fails or succeeds, tests cannot have any sort of in-between state (skipped, ignored because of failed pre or post executions, etc). This asserts that:
+
+* Tests never generate misreports
+* Behaviour definition is clean an well defined
+
+### No Behaviour Redefinition
+
+The testing framework can only extend upon existing behaviour, but not redefine it. This asserts that:
+
+* Developers are forced to write code without too many dependencies, instead of filling the code base with dependencies that are hard to remove down the road.
+
 ## Everything from here on out is a rough draft
 ## Executing Tests
 
