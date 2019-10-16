@@ -142,7 +142,7 @@ Assertions uses an extremely flexible, self-confined and extensible approach whe
 A testing framework should implement its own syntax and provide comprehensible pre-runtime error handling of syntactic errors. This asserts that:
 
 * Software behaviour can be defined in a way that's very easy to read
-* The developer is protected from writing tests wrong, having direct indications to errors related to the test code
+* The developer has early indications of errors in the tests
 
 The Assertions framework defines its syntax through metaprogramming, doing most of what it can to make sure developers get descriptive compile-time errors regarding syntactic mistakes. The best way to see this in action is actually trying Assertions for yourself.
 
@@ -151,57 +151,10 @@ The Assertions framework defines its syntax through metaprogramming, doing most 
 A test either fails or succeeds, tests cannot have any sort of in-between state (skipped, ignored because of failed pre or post executions, etc). This asserts that:
 
 * Tests never generate misreports
-* Behaviour definition is clean an well defined
+* Behaviour definition is clean and well defined
 
 ### No Behaviour Redefinition
 
 The testing framework can only extend upon existing behaviour, but not redefine it. This asserts that:
 
 * Developers are forced to write code without too many dependencies, instead of filling the code base with dependencies that are hard to remove down the road.
-
-## Everything from here on out is a rough draft
-## Executing Tests
-
-### With the provided script
-
-```
-./test.sh [all] | [space separated list of test names]
-```
-With the paramater _all_, all tests inside _tests_ are executed.
-
-A test name can be one of the following:
-* The name of a source file inside _tests_. Eg: test_something.cpp;
-* The name of a source file inside _tests_ without the _test\__ prefix and _.cpp_ extension. Eg: something;
-* The name of a test binary inside _build_. Eg: test_something;
-
-Usage examples:
-```
-./test.sh
-./test.sh all
-```
-Both will run all tests
-```
-./test.sh something
-./test.sh test_something
-./test.sh test_something.cpp
-```
-All three will run the test written in _tests/test\_something.cpp_
-
-### Standalone
-
-The generated test binaries can be executed directly. Human-readable content will be output to STDOUT while machine-readable content will be output to STDERR:
-
-```
-build/test_binary 2>/dev/null
-```
-Executes the test and outputs only human-readable content to the terminal
-```
-build/test_binary 1>/dev/null
-```
-Executes the test and outputs only machine-readable content to the terminal
-
-Attempting to send both contents to the same sink is undefined behaviour.
-
-#### Machine-Readable Content
-
-Machine-readable content is output by the test program to STDERR in the form of multiple JSON objects, one for each test event.
