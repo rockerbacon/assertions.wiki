@@ -59,7 +59,7 @@ begin_tests {
 } end_tests;
 ```
 
-## The Ideal
+## The Proposal
 
 Because of the high importance of automated testing and the fact that there's no way to deterministically validate the tester software (infinite recursion: what tests the tester?), Assertions defends that a testing framework should __enforce__ good testing practices, not allowing developers to make use of known bad practices. A good testing framework should have the following features:
 
