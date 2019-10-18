@@ -157,4 +157,4 @@ A test either fails or succeeds, tests cannot have any sort of in-between state 
 
 The testing framework can only extend upon existing behaviour, but not redefine it. This asserts that:
 
-* Developers are forced to write code without too many dependencies, instead of filling the code base with dependencies that are hard to remove down the road.
+* Developers are forced to write code without too many dependencies, instead of filling the code base with dependencies that are difficult to change at later development stages.
