@@ -2,8 +2,6 @@
 
 Assertions defends that developers should not focus on anything other than development. Managing the project's files shouldn't require any thinking and building the software should be as simple as telling the machine to do it, without telling it how to do it.
 
-This page is entirely focused on how the Assertions C++ Framework manages its workflow, there are many ways to do project management right and showing how the framework does it should be enough to demonstrate Assertions' core values on the subject.
-
 #### Table of Contents
 * [Introduction](#introduction)
 * [File Structure](#file-structure)
@@ -13,7 +11,33 @@ This page is entirely focused on how the Assertions C++ Framework manages its wo
 * [Executing Tests](#executing-tests)
 * [Naming your Project](#naming-your-project)
 
-## File Structure
+## The Proposal
+
+In order for the user to not have to think at all, the project should offer tools so that the user is able to perform every action needed to manage the project with concise actions.
+
+These tools should have self-contained documentation that automatically presents itself in any relevant situations (such as when the user makes a mistake, for example). The developer should not need to actively seek to learn anything, the tools should teach the developer as they make use of them.
+
+In the following sections it will be shown how the Assertions C++ Framework puts this mindset into action.
+
+## The Implementation
+
+The Assertions C++ Framework decided on using bash scripts for its project management. The use of this technology is not a preference, (on Linux) bash scripts don't require any form of configuration or pre-installation, the developer is able to begin working on the project right away without the risk of having difficulties configuring anything.
+
+There's no need to go to extremes and use it for everything like we did, though. One could simply use bash scripts (or anything else that's readily available) to launch programs written in another technology. The scripts would check if there are any unmet dependencies and automatically download and configure them for the user before launching the tools.
+
+Of course this approach is not perfect. There is no platform independent way for achieving this, which means platform independent projects should settle for either requiring pre-configurations or maintaining different scripts for each platform. The later should not be difficult if using the scripts as pre-configuration tools (like previously recommended) and is the approach preferred by Assertions.
+
+### Active Help
+
+All of Assertions scripts implement an active help system, any mistake the user might make will cause the script to bring up relevant documentation which allows the user to correct the mistake right away.
+
+Its not only about correcting mistakes, though, the scripts are also written with a flexible interface to try and allow for any possibly valid interaction (within reasonable limits, of course), which reduces the occurrence of mistakes in the first place. For that a few tactics are used:
+
+* Single command policy: No action requires more than one command from the user. Eg: If the user wants to execute a test and the test needs to be build first then the test script will execute the build.
+* Flexible paths: in any instance where the user may specify a file/directory path, the script will accept a combination of possible paths. Eg: ./test.sh accepts any path relative to the _tests_ folder or any path relative to the project's root, it also doesn't require file paths to contain .cpp suffixes but will still work if these are provided
+* Fixed working directory: Executing scripts from different working directories does not affect the results of the scripts as they will always use absolute paths internally.
+
+### File Structure
 
 The framework applies a file structure that should suit all projects:
 * _src/_
@@ -26,7 +50,7 @@ When importing header files, one can use paths relative to _src/objs/_ as absolu
 
 ```#include <customlib/header>``` will include the file _src/objs/customlib/header.hpp_
 
-## Building
+### Building
 
 ```
 ./build.sh
@@ -41,7 +65,7 @@ In order to clean the build you can use:
 
 Note: if _src/main_ or _tests_ contains nested files, the final binaries will be generated as the relative paths to the files with the directory separators replaced by underscores. Eg: _tests/subdir/test.cpp_ will generate the binary _tests\_subdir\_test_
 
-### Specific Targets
+#### Specific Targets
 
 ```
 ./build.sh target [space separated list of targets]
@@ -53,7 +77,7 @@ Ease of use notes:
 * Files inside _src/main_ don't need the folder prefix. Eg: ```./build.sh target main```
 * Files inside _tests_ always have to be prefixed with _tests/_. This is to avoid ambiguity between final release files and test files
 
-### As a Library
+#### As a Library
 
 Open _CMakeLists.txt_ and change the values for BUILD_STATIC_LIBRARY and/or BUILD_SHARED_LIBRARY to ON/OFF.
 
@@ -73,6 +97,6 @@ Ease of use notes:
 * Source files don't need to be suffixed with .cpp. Eg: ```./test.sh tests/some_test```
 * The _tests/_ folder prefix is optional. Eg: ```./test.sh some_test```
 
-## Naming your Project
+### Naming your Project
 
 The project name is defined inside _CMakeLists.txt_ as ```project("name_for_the_project" CXX)```. Remember not to use spaces if you're building a library because that's the name that will be used to generate the library binary.
