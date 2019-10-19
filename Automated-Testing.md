@@ -163,6 +163,12 @@ A test either fails or succeeds, tests cannot have any sort of in-between state 
 * Tests never generate misreports
 * Behaviour definition is clean and well defined
 
+#### The Assertive Way
+
+Beyond not giving test skipping features, Assertions also goes out of this way to ensure if a test command is ensued, all tests will have a binary evaluation:
+* Not allowing the OS to terminate tests, as [previously mentioned](#scope-confinement)
+* When using the provided test script, all tests which failed to build will have its test cases counted and added to the total number of failed tests
+
 ### No Behaviour Redefinition
 
 The testing framework can only extend upon existing behaviour, but not redefine it. This asserts that:
