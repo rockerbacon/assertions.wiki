@@ -85,7 +85,7 @@ Notes:
 * Only the files inside _src/objs_ are built into the library
 * There's currently no command to build only the library
 
-## Executing Tests
+### Executing Tests
 
 ```
 ./test.sh [LIST OF TESTS]
