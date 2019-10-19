@@ -5,6 +5,7 @@ Assertions defends that developers should not focus on anything other than devel
 This page is entirely focused on how the Assertions C++ Framework manages its workflow, there are many ways to do project management right and showing how the framework does it should be enough to demonstrate Assertions' core values on the subject.
 
 #### Table of Contents
+* [Introduction](#introduction)
 * [File Structure](#file-structure)
 * [Building](#building)
     * [Specific Targets](#specific-targets)
