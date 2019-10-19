@@ -1,1 +1,1 @@
-Welcome to the assertions wiki!
+Welcome to the Assertions Wiki! Here you'll find all the documentation regarding Assertions ideas for good development practices. Remember that if like the motivation but don't agree with the recommendation you can always contribute with your input and help improve the project.
