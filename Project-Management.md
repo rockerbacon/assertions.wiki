@@ -9,8 +9,8 @@ Assertions defends that developers should not focus on anything other than devel
     * [Active Help](#active-help)
     * [File Structure](#file-structure)
     * [Building](#building)
-    * [Specific Targets](#specific-targets)
-    * [As a Library](#as-a-library)
+        * [Specific Targets](#specific-targets)
+        * [As a Library](#as-a-library)
     * [Executing Tests](#executing-tests)
     * [Naming your Project](#naming-your-project)
 
