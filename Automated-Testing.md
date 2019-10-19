@@ -1,5 +1,5 @@
 #### Table of Contents
-* [Why Automate Tests](#why-automate-tests)
+* [Why Automate Tests?](#why-automate-tests)
 * [Overview](#overview)
 * [The Proposal](#the-proposal)
     * [Scope Confinement](#scope-confinement)
