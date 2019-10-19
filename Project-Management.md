@@ -4,12 +4,15 @@ Assertions defends that developers should not focus on anything other than devel
 
 #### Table of Contents
 * [Introduction](#introduction)
-* [File Structure](#file-structure)
-* [Building](#building)
+* [The Proposal](#the-proposal)
+* [The Implementation](#the-implementation)
+    * [Active Help](#active-help)
+    * [File Structure](#file-structure)
+    * [Building](#building)
     * [Specific Targets](#specific-targets)
     * [As a Library](#as-a-library)
-* [Executing Tests](#executing-tests)
-* [Naming your Project](#naming-your-project)
+    * [Executing Tests](#executing-tests)
+    * [Naming your Project](#naming-your-project)
 
 ## The Proposal
 
