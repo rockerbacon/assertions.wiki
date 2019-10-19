@@ -5,4 +5,4 @@ That said, we highly encourage developers to open issues. We provide simple labe
 * idea failed: Tell us about a real-world situation where an idea presented by Assertions did/would not work well so a discussion may ensue on how to improve/correct the idea
 * idea worked: Tell us about how well an idea presented by Assertions worked on a real-world situation so we can take it into consideration on further discussions and avoid breaking a good idea
 
-Currently, there are plans to migrate the C++ Framework to a separate project, but while that's not done we will still greatly appreciate any bug reports, enhancement requests or pull requests with new/improved features.
+Currently, there are plans to migrate the C++ Framework to a separate repository, but while that's not done we will still greatly appreciate any bug reports, enhancement requests or pull requests with new/improved features.
