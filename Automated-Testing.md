@@ -165,7 +165,8 @@ A test either fails or succeeds, tests cannot have any sort of in-between state 
 
 #### The Assertive Way
 
-Beyond not giving test skipping features, Assertions also goes out of this way to ensure if a test command is ensued, all tests will have a binary evaluation:
+Beyond not providing test skipping features, Assertions also goes out of its way to ensure if a test command is ensued, all tests will have a binary evaluation:
+
 * Not allowing the OS to terminate tests, as [previously mentioned](#scope-confinement)
 * When using the provided test script, all tests which failed to build will have its test cases counted and added to the total number of failed tests
 
