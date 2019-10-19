@@ -1,3 +1,13 @@
+#### Table of Contents
+* [Why Automate Tests](#why-automate-tests)
+* [Overview](#overview)
+* [The Proposal](#the-proposal)
+    * [Scope Confinement](#scope-confinement)
+    * [Easy to Extract Test Results](#easy-to-extract-test-results)
+    * [Test-Specific Syntax](#test-specific-syntax)
+    * [Binary Test Results](#binary-test-results)
+    * [No Behaviour Redefinition](#no-behaviour-redefinition)
+
 ## Why Automate Tests?
 
 Automated tests assert software behaviour across multiple platforms, protect the code base against behaviour disrupting modifications and provide some (but not all) documentation for the software.
@@ -137,7 +147,7 @@ Assertions uses an extremely flexible, self-confined and extensible approach whe
 * Usage of CMake with its standard test features, making it compatible with any CMake tools out-of-the-box;
 * Self-contained test output: the test builds have no need for external tools in order to present test information. Test binaries will output human-readable content to STDOUT and machine-readable JSON logs to STDERR (documentation pending). Test binaries will also return the number of failed tests as their exit code;
 
-### Test Specific Syntax
+### Test-Specific Syntax
 
 A testing framework should implement its own syntax and provide comprehensible pre-runtime error handling of syntactic errors. This asserts that:
 
