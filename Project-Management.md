@@ -10,6 +10,7 @@ This page is entirely focused on how the Assertions C++ Framework manages its wo
 * [Building](#building)
     * [Specific Targets](#specific-targets)
     * [As a Library](#as-a-library)
+* [Executing Tests](#executing-tests)
 * [Naming your Project](#naming-your-project)
 
 ## File Structure
@@ -48,8 +49,8 @@ Note: if _src/main_ or _tests_ contains nested files, the final binaries will be
 Where a target is any file inside the _src/main_ or _tests_.
 
 Ease of use notes:
-* Files don't need to be suffixed with .cpp. Ex: ```./build.sh target src/main/main tests/some_test```
-* Files inside _src/main_ don't need the folder prefix. Ex: ```./build.sh target main```
+* Files don't need to be suffixed with .cpp. Eg: ```./build.sh target src/main/main tests/some_test```
+* Files inside _src/main_ don't need the folder prefix. Eg: ```./build.sh target main```
 * Files inside _tests_ always have to be prefixed with _tests/_. This is to avoid ambiguity between final release files and test files
 
 ### As a Library
@@ -59,6 +60,18 @@ Open _CMakeLists.txt_ and change the values for BUILD_STATIC_LIBRARY and/or BUIL
 Notes:
 * Only the files inside _src/objs_ are built into the library
 * There's currently no command to build only the library
+
+## Executing Tests
+
+```
+./test.sh [LIST OF TESTS]
+```
+
+Where a test is any source file or folder inside _tests_, if no test target is specified then all tests will be executed. If the user specifies a folder then all tests inside the folder will be executed recursively (subfolders will be executed in the same manner).
+
+Ease of use notes:
+* Source files don't need to be suffixed with .cpp. Eg: ```./test.sh tests/some_test```
+* The _tests/_ folder prefix is optional. Eg: ```./test.sh some_test```
 
 ## Naming your Project
 
