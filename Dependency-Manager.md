@@ -1,6 +1,6 @@
 The Dependency Manager uses a modular architecture to work around the fact that C++ Libraries can have very different configuration processes between them.
 
-Currently, the framework offers a limited set of modules but urges developers to contribute with more modules. To help ease the development process this page will attempt to explain how the Dependency Manager architecture and show how you can create your own modules.
+Currently, the framework offers a limited set of modules but urges developers to contribute with more modules. To help ease the development process this page will attempt to explain the Dependency Manager architecture and show how you can create your own modules.
 
 ## File Organization
 
