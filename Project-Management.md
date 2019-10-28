@@ -13,6 +13,9 @@ Assertions defends that developers should not focus on anything other than devel
         * [As a Library](#as-a-library)
     * [Executing Tests](#executing-tests)
     * [External Dependencies](#external-dependencies)
+        * [Installing or Uninstalling Dependencies](#installing-or-uninstalling-dependencies)
+        * [Adding New Dependencies](#adding-new-dependencies)
+        * [Removing Dependencies](#removing-dependencies)
     * [Naming your Project](#naming-your-project)
 
 ## The Proposal
@@ -103,11 +106,11 @@ Ease of use notes:
 
 ### External Dependencies
 
-The C++ Framework implements its own modular dependency manager, accessible through the script _dependencies.sh_. Because of its modular architecture, the usage will vary a little depending on which modules are available, but remember that there's an active help system in place so you can learn everything by simply using it.
+The C++ Framework implements its own modular dependency manager, accessible through the script _dependencies.sh_. Because of its architecture, the usage will vary a little depending on the modules available, but remember there's an active help system in place, when in doubt just use the script how you think it should work.
 
 You can learn more about the modular architecture and on how to write your own modules by checking the [Dependency Manager page](https://github.com/rockerbacon/assertions/wiki/Dependency-Manager)
 
-#### Installing/Uninstalling Dependencies
+#### Installing or Uninstalling Dependencies
 
 ```
 ./dependencies.sh install
