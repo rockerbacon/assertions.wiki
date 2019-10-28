@@ -4,22 +4,22 @@ Currently, the framework offers a limited set of modules but urges developers to
 
 ## File Organization
 
-* external_dependencies: folder containing any content related to a dependency installation.
-    * include: folder containing the dependencies' headers
-    * lib: folder containing the dependencies' compiled libraries
-    * example: a folder used exclusively by an example module
-* .assertions
-    * dependency_manager
-        * add.sh: script called when the user requests a new dependency to be added
-        * install.sh: Dependency list, contains the installation process for all the project dependencies. This file is constructed as the user adds and removes dependencies and should not be edited manually
-        * remove.sh: script called when the user requests a dependency to be removed
-        * modules: folder containing all modules
-            * example: an example module
-                * add_help.txt: help message displayed whenever the user needs help on how to add a new dependency using the module. See any from the available modules for guidance
-                * description.txt: brief description of the module displayed when listing available modules. See any from the available modules for guidance
-                * install.sh: script used to install a dependency given its needed arguments
-                * remove_help.txt: help message displayed whenever the user needs help on how to remove a dependency using the module. See any from the available modules for guidance
-                * remove.sh: script used to remove a dependency given its identification
+* _external\_dependencies_: folder containing any content related to a dependency installation.
+    * _include_: folder containing the dependencies' headers
+    * _lib_: folder containing the dependencies' compiled libraries
+    * _example_: a folder used exclusively by an example module
+* _.assertions_
+    * _dependency\_manager_
+        * _add.sh_: script called when the user requests a new dependency to be added
+        * _install.sh_: Dependency list, contains the installation process for all the project dependencies. This file is constructed as the user adds and removes dependencies and should not be edited manually
+        * _remove.sh_: script called when the user requests a dependency to be removed
+        * _modules_: folder containing all modules
+            * _example_: an example module
+                * _add\_help.txt_: help message displayed whenever the user needs help on how to add a new dependency using the module. See any from the available modules for guidance
+                * _description.txt_: brief description of the module displayed when listing available modules. See any from the available modules for guidance
+                * _install.sh_: script used to install a dependency given its needed arguments
+                * _remove\_help.txt_: help message displayed whenever the user needs help on how to remove a dependency using the module. See any from the available modules for guidance
+                * _remove.sh_: script used to remove a dependency given its identification
 
 ## Writing a Install Script
 
@@ -61,4 +61,3 @@ The argument list should contain all arguments needed for a subsequent installat
 ```bash
 module/install.sh [argument list]
 ```
-
