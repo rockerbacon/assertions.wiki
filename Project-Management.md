@@ -12,6 +12,7 @@ Assertions defends that developers should not focus on anything other than devel
         * [Specific Targets](#specific-targets)
         * [As a Library](#as-a-library)
     * [Executing Tests](#executing-tests)
+    * [External Dependencies](#external-dependencies)
     * [Naming your Project](#naming-your-project)
 
 ## The Proposal
@@ -99,6 +100,47 @@ Where a test is any source file or folder inside _tests_, if no test target is s
 Ease of use notes:
 * Source files don't need to be suffixed with .cpp. Eg: ```./test.sh tests/some_test```
 * The _tests/_ folder prefix is optional. Eg: ```./test.sh some_test```
+
+### External Dependencies
+
+The C++ Framework implements its own modular dependency manager, accessible through the script _dependencies.sh_. Because of its modular architecture, the usage will vary a little depending on which modules are available, but remember that there's an active help system in place so you can learn everything by simply using it.
+
+You can learn more about the modular architecture and on how to write your own modules by checking the [Dependency Manager page](https://github.com/rockerbacon/assertions/wiki/Dependency-Manager)
+
+#### Installing/Uninstalling Dependencies
+
+```
+./dependencies.sh install
+./dependencies.sh clean
+```
+
+Generally you won't need to manually install dependencies because of the one command policy. Whenever a dependency installation is required it will be handled automatically. There's currently no command to uninstall dependencies individually, _clean_ will uninstall all dependencies.
+
+#### Adding New Dependencies
+
+```
+./dependencies.sh add MODULE [MODULE ARGUMENTS]
+```
+
+Adding a new dependency to the project will vary from module to module, available modules and help on how to use them can be found with the commands:
+
+```
+./dependencies.sh add --help
+./dependencies.sh add MODULE --help
+```
+
+#### Removing Dependencies
+
+```
+./dependencies.sh remove MODULE [DEPENDENCY IDENTIFICATIONS]
+```
+
+Removing a dependency will also vary from module to module, and you can get help in the same way you do when adding dependencies:
+
+```
+./dependencies.sh remove --help
+./dependencies.sh remove MODULE --help
+```
 
 ### Naming your Project
 
