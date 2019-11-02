@@ -16,56 +16,56 @@ Automated tests are the base for healthy software growth, it is because of them 
 
 ## Overview
 
-This is an example of how tests are written with the Assertions framework:
+This is an example of how tests are written in Assertions C++ Test, the original Assertions-based test framework:
 
 ```C++
-#include <test/assert.h>
+#include <assertions-test/test.h>
 
 using namespace std;
 
 class Developer {
-	public:
-		string greet (string part_of_the_day) {
-			return "good " + part_of_the_day;
-		}
+    public:
+        string greet (string part_of_the_day) {
+	    return "good " + part_of_the_day;
+	}
 
-		string make_software (string software) {
-			if (software == "first program") {
-				return "printf(\"Hello World!\\n\");";
-			} else {
-				return "broken software";
-			}
-		}
+	string make_software (string software) {
+	    if (software == "first program") {
+	        return "printf(\"Hello World!\\n\");";
+	    } else {
+		return "broken software";
+	    }
+	}
 };
 
 begin_tests {
-	test_suite("developers are polite") {
-		test_case("they greet you in the morning") {
-			Developer dev;
-			auto greeting = dev.greet("morning");
-			assert(greeting, ==, "good morning");
-		};
+    test_suite("developers are polite") {
+	test_case("they greet you in the morning") {
+            Developer dev;
+	    auto greeting = dev.greet("morning");
+	    assert(greeting, ==, "good morning");
+	};
 
-		test_case("they greet you in the evening") {
-			Developer dev;
-			auto greeting = dev.greet("evening");
-			assert(greeting, ==, "good evening");
-		};
-	}
+	test_case("they greet you in the evening") {
+	    Developer dev;
+	    auto greeting = dev.greet("evening");
+	    assert(greeting, ==, "good evening");
+	};
+    }
 
-	test_suite("developers know how to make software") {
-		test_case("all of them begin with their first \"Hello World\"") {
-			Developer rockerbacon;
-			auto rockerbacons_first_program = rockerbacon.make_software("first program");
-			assert(rockerbacons_first_program, ==, "printf(\"Hello World!\\n\");");
-		};
+    test_suite("developers know how to make software") {
+	test_case("all of them begin with their first \"Hello World\"") {
+            Developer rockerbacon;
+	    auto rockerbacons_first_program = rockerbacon.make_software("first program");
+	    assert(rockerbacons_first_program, ==, "printf(\"Hello World!\\n\");");
+	};
 
-		test_case("developers make broken software sometimes") {
-			Developer rockerbacon;
-			auto rest_api = rockerbacon.make_software("REST API in Node.js");
-			assert(rest_api, ==, "broken software");
-		};
-	}
+	test_case("developers make broken software sometimes") {
+	    Developer rockerbacon;
+	    auto rest_api = rockerbacon.make_software("REST API in Node.js");
+	    assert(rest_api, ==, "broken software");
+	};
+    }
 } end_tests;
 ```
 
@@ -88,47 +88,47 @@ There are two main things Assertions does to confine tests to their scope:
 * Not allowing the OS to terminate the entire program, terminating broken tests individually instead:
 
 ```C++
-#include <test/assert.h>
+#include <assertions-test/test.h>
 
 using namespace std;
 using namespace chrono;
 
 begin_tests {
-	test_suite("test suites are resilient") {
-		test_case("tests are terminated in an independant manner") {
-			int* invalid_pointer = nullptr;
-			*invalid_pointer = 0xDEAD;
-		};
+    test_suite("test suites are resilient") {
+	test_case("tests are terminated in an independent manner") {
+            int* invalid_pointer = nullptr;
+	    *invalid_pointer = 0xDEAD;
+	};
 
-		test_case("tests can still pass after an unrelated emergency termination") {
-			this_thread::sleep_for(2s);
-			assert(true, ==, true);
-		};
-	}
+	test_case("tests can still pass after an unrelated emergency termination") {
+	    this_thread::sleep_for(2s);
+	    assert(true, ==, true);
+	};
+    }
 } end_tests;
 ```
 
 * Using C++ lambdas, which can be defined in a way that allows test cases to see constant data outside their scope but not mutable data:
 
 ```C++
-#include <test/assert.h>
+#include <assertions-test/test.h>
 
 begin_tests {
-	test_suite("when constant variables are in the external scope") {
-		const int constant_variable = 0;
+    test_suite("when constant variables are in the external scope") {
+	const int constant_variable = 0;
 
-		test_case("a test case can access them") {
-			assert(constant_variable, ==, 0);
-		};
-	}
+	test_case("a test case can access them") {
+    	    assert(constant_variable, ==, 0);
+	};
+    }
 
-	test_suite("when mutable variables are in the external scope") {
-		int mutable_variable = 1;
+    test_suite("when mutable variables are in the external scope") {
+        int mutable_variable = 1;
 
-		test_case("a test case which access them will break the build") {
-			assert(mutable_variable, ==, 1);	// comment this line for the test to pass
-		};
-	}
+	test_case("a test case which access them will break the build") {
+	    assert(mutable_variable, ==, 1);	// comment this line for the test to pass
+	};
+    }
 } end_tests;
 ```
 
@@ -143,7 +143,6 @@ Tests should be easy to build and use for both humans and machines. This asserts
 
 Assertions uses an extremely flexible, self-confined and extensible approach when it comes to building and executing tests:
 * test.sh script, which automatically builds and executes tests (documentation pending);
-* build.sh script, which builds tests (documentation pending);
 * Usage of CMake with its standard test features, making it compatible with any CMake tools out-of-the-box;
 * Self-contained test output: the test builds have no need for external tools in order to present test information. Test binaries will output human-readable content to STDOUT and machine-readable JSON logs to STDERR (documentation pending). Test binaries will also return the number of failed tests as their exit code;
 
@@ -154,7 +153,7 @@ A testing framework should implement its own syntax and provide comprehensible p
 * Software behaviour can be defined in a way that's very easy to read
 * The developer has early indications of errors in the tests
 
-The Assertions framework defines its syntax through metaprogramming, doing most of what it can to make sure developers get descriptive compile-time errors regarding syntactic mistakes. The best way to see this in action is actually trying Assertions for yourself.
+Assertions C++ Test defines its syntax through metaprogramming, doing most of what it can to make sure developers get descriptive compile-time errors regarding syntactic mistakes. The best way to see this in action is actually trying it for yourself.
 
 ### Binary Test Results
 
@@ -165,10 +164,10 @@ A test either fails or succeeds, tests cannot have any sort of in-between state 
 
 #### The Assertive Way
 
-Beyond not providing test skipping features, Assertions also goes out of its way to ensure if a test command is ensued, all tests will have a binary evaluation:
+Beyond not providing test skipping features, Assertions C++ Test also goes out of its way to ensure if a test command is ensued, all tests will have a binary evaluation:
 
 * Not allowing the OS to terminate tests, as [previously mentioned](#scope-confinement)
-* When using the provided test script, all tests which failed to build will have its test cases counted and added to the total number of failed tests
+* When using the provided test script, all tests which failed to build will have their test cases counted and added to the total number of failed tests
 
 ### No Behaviour Redefinition
 
