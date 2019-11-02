@@ -28,7 +28,7 @@ In the following sections it will be shown how the Assertions C++ Project Manage
 
 ## The Implementation
 
-The Assertions C++ Framework decided on using bash scripts for its project management. The use of this technology is not a preference, (on Linux) bash scripts don't require any form of configuration or pre-installation, the developer is able to begin working on the project right away without the risk of having difficulties configuring anything.
+The Assertions C++ Project Manager decided on using bash scripts for its project management. The use of this technology is not a preference, (on Linux) bash scripts don't require any form of configuration or pre-installation, the developer is able to begin working on the project right away without the risk of having difficulties configuring anything.
 
 There's no need to go to extremes and use it for everything like we did, though. One could simply use bash scripts (or anything else that's readily available) to launch programs written in another technology. The scripts would check if there are any unmet dependencies and automatically download and configure them for the user before launching the tools.
 
@@ -53,9 +53,11 @@ The framework applies a file structure that should suit all projects:
 * _tests/_: source for all your tests
 * _project\_specific\_directories/_: a project specific directory, such as an images or configurations directory. Assertions recommends using the root of the project because this is the Working Directory for most, if not all, developers
 
-When importing header files, one can use paths relative to _src/objs/_ as absolute paths:
+When writing programs inside _src/main_ or _tests_ one can use include paths relative to _src/objs/_ as absolute paths:
 
-```#include <customlib/header>``` will include the file _src/objs/customlib/header.hpp_
+```#include <customlib/header.h>``` will include the file _src/objs/customlib/header.h_
+
+It's not possible to include paths like this in files inside _src/objs_, however, because that would cause issues when your project is included as a dependency in another project.
 
 ### Building
 
@@ -70,14 +72,14 @@ In order to clean the build you can use:
 ./build.sh clean
 ```
 
-Note: if _src/main_ or _tests_ contains nested files, the final binaries will be generated as the relative paths to the files with the directory separators replaced by underscores. Eg: _tests/subdir/test.cpp_ will generate the binary _tests\_subdir\_test_
+Note: if _src/main_ or _tests_ contains nested files, the final binaries will be generated as the relative paths to the files with the directory separators replaced with underscores. Eg: _tests/subdir/test.cpp_ will generate the binary _tests\_subdir\_test_
 
 #### Specific Targets
 
 ```
 ./build.sh target [space separated list of targets]
 ```
-Where a target is any file inside the _src/main_ or _tests_.
+Where a target is any file inside _src/main_ or _tests_.
 
 Ease of use notes:
 * Files don't need to be suffixed with .cpp. Eg: ```./build.sh target src/main/main tests/some_test```
@@ -106,7 +108,7 @@ Ease of use notes:
 
 ### External Dependencies
 
-The C++ Framework implements its own modular dependency manager, accessible through the script _dependencies.sh_. Because of its architecture, the usage will vary a little depending on the modules available, but remember there's an active help system in place, when in doubt just use the script how you think it should work.
+The Assertions C++ Project Manager implements its own modular dependency manager, accessible through the script _dependencies.sh_. Because of its architecture, the usage will vary a little depending on the modules available, but remember there's an active help system in place, when in doubt just use the script how you think it should work.
 
 You can learn more about the modular architecture and on how to write your own modules by checking the [Dependency Manager page](https://github.com/rockerbacon/assertions/wiki/Dependency-Manager)
 
@@ -147,4 +149,4 @@ Removing a dependency will also vary from module to module, and you can get help
 
 ### Naming your Project
 
-The project name is defined inside _CMakeLists.txt_ as ```project("name_for_the_project" CXX)```. Remember not to use spaces if you're building a library because that's the name that will be used to generate the library binary.
+The project name is defined inside _CMakeLists.txt_ as ```project("name_for_the_project" CXX)```. Remember not to use spaces if you're building a library because that's the name that will be used to generate the library build.
