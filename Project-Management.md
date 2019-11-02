@@ -24,7 +24,7 @@ In order for the user to not have to think at all, the project should offer tool
 
 These tools should have self-contained documentation that automatically presents itself in any relevant situations (such as when the user makes a mistake, for example). The developer should not need to actively seek to learn anything, the tools should teach the developer as they make use of them.
 
-In the following sections it will be shown how the Assertions C++ Framework puts this mindset into action.
+In the following sections it will be shown how the Assertions C++ Project Manager puts this mindset into action.
 
 ## The Implementation
 
